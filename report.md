@@ -1,19 +1,24 @@
-# Project Report: Snake Game
+# Snake Game Project Report
 
 ## 1. Project Description
-This project is a browser-based Snake Game developed using **Vue.js 3** and **Vite**. It was designed for the local youth center's ICT training sessions to provide a fun and educational example of modern web development. The game features a classic grid-based movement system where the player controls a snake to collect food, grow in size, and avoid obstacles.
+This project is a browser-based Snake Game developed using **Vue.js 3** and **Vite**. The application was designed for a local youth center to be used during ICT training sessions. It provides a simple yet engaging gaming experience where players control a snake to collect food items, earn points, and grow in length, all while avoiding collisions with walls or the snake's own body.
 
 ## 2. Features Implemented
-- **Snake Movement**: Responsive controls using arrow keys for directional movement.
-- **Food Generation**: Random food spawning that avoids the snake's body.
-- **Scoring System**: Points are awarded for each piece of food collected, with the current score displayed in real-time.
-- **Dynamic Difficulty**: The game speed gradually increases as the player scores more points.
-- **Game Over Logic**: Detection for collisions with the game board boundaries and the snake's own body.
-- **User Interface**: A clean, modern UI with a play/pause toggle, reset functionality, and an interactive overlay for game states.
-- **Mobile Friendly**: Designed to fit standard screen sizes with a responsive board.
+The application fulfills all the project requirements through the following features:
+- **Responsive Snake Movement**: Players can control the snake's direction using the Arrow keys (Up, Down, Left, Right).
+- **Random Food Generation**: Food items appear at random locations on the 20x20 grid, ensuring they never overlap with the snake's body.
+- **Real-time Scoring**: A scoring system that awards 10 points for every food item collected.
+- **Dynamic Difficulty**: The game speed increases as the player's score rises, providing a progressive challenge.
+- **Game Over Detection**: Robust logic to detect collisions with the game board boundaries and self-collisions.
+- **User Interface (UI)**:
+    - Interactive **Start/Pause** toggle.
+    - **Reset** functionality to restart the game at any time.
+    - **Visual Overlays** for game states (Paused, Game Over).
+    - Modern and clean styling using CSS flexbox and grid concepts.
 
 ## 3. Challenges Encountered
-- **Game Loop Synchronization**: Ensuring the movement interval correctly cleared and restarted when changing speeds or pausing.
-- **Collision Detection**: Implementing precise logic to check for self-collision and boundary hits in a reactive Vue environment.
-- **State Management**: Managing the reactive snake array and food position efficiently within the `SnakeGame.vue` component.
-- **Input Handling**: Preventing the snake from reversing direction (e.g., going directly from 'Up' to 'Down'), which would cause an immediate self-collision.
+During the development process, several technical challenges were addressed:
+- **Game Loop Management**: Coordinating the `setInterval` game loop with Vue's reactivity system to ensure smooth movement and proper speed updates without memory leaks.
+- **Input Conflict Prevention**: Implementing logic to prevent the snake from reversing its direction instantly (e.g., moving Up then immediately Down), which would cause an unintentional self-collision.
+- **Coordinate System**: Mapping a 1D array of cells to a 2D coordinate system (x, y) for collision detection and food placement logic.
+- **Component Communication**: Organizing the code into a modular structure where `App.vue` manages the high-level layout while `SnakeGame.vue` encapsulates all game-specific logic and styling.
